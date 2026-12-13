@@ -1,6 +1,5 @@
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
-import SkyBackdrop from './components/SkyBackdrop';
 import SpringCursor from './components/SpringCursor';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -49,8 +48,7 @@ function AppShell() {
   const isHome = location.pathname === '/';
 
   return (
-    <div className="relative min-h-screen flex flex-col">
-      <SkyBackdrop />
+    <div className="relative min-h-screen flex flex-col bg-[#F4F6F8]">
       <SpringCursor />
       <ScrollToTop />
 

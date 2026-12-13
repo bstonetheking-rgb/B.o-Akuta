@@ -96,6 +96,38 @@ export function MobileDrawer({ isOpen, onClose }) {
   );
 }
 
+export function MobileHeroHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <>
+      <div className="flex lg:hidden items-center justify-between gap-4 px-1 pb-3.5">
+        <Link to="/" className="shrink-0 rounded-lg focus:outline-none">
+          <BrandMark />
+        </Link>
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            to="/contact"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#101D25] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0"
+          >
+            <span>Contact Us</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open navigation menu"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#EDF5FA] text-[#101D25] transition-colors hover:bg-[#DCECF7]"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+      <MobileDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+    </>
+  );
+}
+
 export default function Navbar({ variant = 'floating' }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -103,15 +135,6 @@ export default function Navbar({ variant = 'floating' }) {
     return (
       <>
         <div className="flex items-center justify-between gap-6">
-          <div className="lg:hidden">
-            <Link
-              to="/"
-              className="inline-flex items-center rounded-full bg-white/95 px-3.5 py-2 shadow-sm backdrop-blur"
-            >
-              <BrandMark />
-            </Link>
-          </div>
-
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/90"
@@ -123,7 +146,9 @@ export default function Navbar({ variant = 'floating' }) {
                 end={link.to === '/'}
                 className={({ isActive }) =>
                   `relative py-1 whitespace-nowrap shrink-0 transition-colors hover:text-white ${
-                    isActive ? 'text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-white' : ''
+                    isActive
+                      ? 'text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-white'
+                      : ''
                   }`
                 }
               >
@@ -132,22 +157,13 @@ export default function Navbar({ variant = 'floating' }) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <MagneticArrowButton
               to="/contact"
               label="CONTACT US"
               variant="light"
-              className="hidden sm:inline-block"
+              className="inline-block"
             />
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#101D25] shadow-sm backdrop-blur"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
           </div>
         </div>
         <MobileDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />

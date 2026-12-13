@@ -19,7 +19,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import BrandMark from '../components/BrandMark';
-import Navbar from '../components/Navbar';
+import Navbar, { MobileHeroHeader } from '../components/Navbar';
 import IconMap from '../components/IconMap';
 import FinalCtaBanner from '../components/FinalCtaBanner';
 import FloatingPanel from '../components/FloatingPanel';
@@ -154,22 +154,25 @@ export default function HomePage() {
 
   return (
     <PageTransition>
-      <div className="space-y-6 sm:space-y-8 pt-4 sm:pt-6 pb-6">
+      <div className="space-y-5 sm:space-y-8 pt-0 sm:pt-6 pb-6">
         {/* 1. HERO FLOATING WHITE PANEL WITH CHOREOGRAPHED SPRING ENTRANCE */}
-        <section ref={heroRef} className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <section ref={heroRef} className="mx-auto w-full max-w-[1320px] px-0 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 26, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: 'spring', stiffness: 170, damping: 24, mass: 0.9 }}
-            className="floating-panel p-3.5 sm:p-5 lg:p-6"
+            className="floating-panel !rounded-t-none !border-x-0 !border-t-0 sm:!rounded-[28px] lg:!rounded-[32px] sm:!border p-4 sm:p-5 lg:p-6"
           >
+            {/* Clean single-row Mobile Header above photo (never overlaps faces or clips right edge) */}
+            <MobileHeroHeader />
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-              {/* Left Editorial Column (staggered entrance matching frames 00:01-00:03) */}
+              {/* Left Editorial Column (desktop sidebar / mobile lower quick-info block) */}
               <motion.div
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                className="order-2 lg:order-1 lg:col-span-4 flex flex-col justify-between px-3 py-3 sm:px-5 sm:py-5 lg:py-6 lg:px-5"
+                className="order-3 lg:order-1 lg:col-span-4 flex flex-col justify-between px-2 py-2 sm:px-4 sm:py-4 lg:py-6 lg:px-5"
               >
                 <div className="hidden lg:block">
                   <Link to="/" className="inline-block">
@@ -177,7 +180,7 @@ export default function HomePage() {
                   </Link>
                 </div>
 
-                <div className="my-4 lg:my-8 space-y-4">
+                <div className="my-2 lg:my-8 space-y-3 border-t border-slate-100 pt-5 lg:border-t-0 lg:pt-0">
                   <p className="text-sm sm:text-[15px] text-[#77828B] leading-relaxed">
                     <span className="font-medium text-[#17232B]">{FIRM_INFO.name}</span> is a
                     principled legal practice in {FIRM_INFO.location}, delivering dependable
@@ -234,34 +237,35 @@ export default function HomePage() {
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ type: 'spring', stiffness: 165, damping: 24, delay: 0.06 }}
-                  className="group relative flex min-h-[470px] sm:min-h-[540px] lg:min-h-[600px] flex-col justify-between overflow-hidden rounded-[22px] lg:rounded-[24px] bg-[#101D25] p-5 sm:p-7 lg:p-9"
+                  className="group relative flex aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[600px] flex-col justify-between overflow-hidden rounded-[18px] sm:rounded-[22px] lg:rounded-[24px] bg-[#101D25] p-5 sm:p-7 lg:p-9"
                 >
                   <motion.img
                     style={{ y: heroImgY }}
                     src={IMAGES.heroTeam}
                     alt="Nigerian lawyers in formal business attire at B.O Akuta & Co"
                     referrerPolicy="no-referrer"
-                    className="absolute inset-0 h-[108%] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] will-change-transform"
+                    className="absolute inset-0 h-[108%] w-full object-cover object-top lg:object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] will-change-transform"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#101D25]/70 via-transparent to-[#101D25]/92" />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#101D25]/80 via-transparent to-transparent" />
+                  {/* Scrims only needed prominently on desktop where text overlays photo */}
+                  <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#101D25]/70 via-transparent to-[#101D25]/92" />
+                  <div className="hidden lg:block absolute inset-0 bg-gradient-to-tr from-[#101D25]/80 via-transparent to-transparent" />
 
-                  <div className="relative z-20">
+                  <div className="relative z-20 hidden lg:block">
                     <Navbar variant="hero-embedded" />
                   </div>
 
-                  {/* Hero Headline & Actions */}
-                  <div className="relative z-10 mt-auto flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-24">
+                  {/* Desktop Hero Headline & Actions inside photo */}
+                  <div className="relative z-10 mt-auto hidden lg:flex items-end justify-between gap-6 pt-24">
                     <motion.div
                       initial={{ opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                       className="max-w-xl space-y-4"
                     >
-                      <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.06] tracking-tight text-white">
+                      <h1 className="font-display text-5xl lg:text-[54px] font-semibold leading-[1.06] tracking-tight text-white">
                         Your Trusted Partner in Law.
                       </h1>
-                      <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-lg">
+                      <p className="text-base text-white/85 leading-relaxed max-w-lg">
                         Providing thoughtful legal guidance, strategic representation and trusted
                         counsel to individuals and businesses.
                       </p>
@@ -270,7 +274,7 @@ export default function HomePage() {
                         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                           <Link
                             to="/practice-areas"
-                            className="inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-3 text-xs sm:text-sm font-semibold text-[#101D25] shadow-sm whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#101D25] shadow-sm whitespace-nowrap shrink-0"
                           >
                             <span>Explore Our Services</span>
                             <ArrowUpRight className="h-4 w-4" />
@@ -279,7 +283,7 @@ export default function HomePage() {
                         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                           <Link
                             to="/contact"
-                            className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-[#101D25]/55 px-5 py-3 text-xs sm:text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white/15 whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-[#101D25]/55 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white/15 whitespace-nowrap shrink-0"
                           >
                             <span>Contact Our Firm</span>
                           </Link>
@@ -292,12 +296,38 @@ export default function HomePage() {
                       aria-label="Scroll to firm overview"
                       whileHover={{ y: 3, scale: 1.06 }}
                       whileTap={{ scale: 0.94 }}
-                      className="hidden sm:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#101D25]"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#101D25]"
                     >
                       <ArrowDown className="h-4 w-4" />
                     </motion.a>
                   </div>
                 </motion.div>
+              </div>
+
+              {/* Clean Mobile/Tablet Hero Headline & CTAs directly below photo (zero overlap) */}
+              <div className="order-2 lg:hidden px-2 pt-2 space-y-4">
+                <h1 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.1] tracking-tight text-[#101D25]">
+                  Your Trusted Partner in Law.
+                </h1>
+                <p className="text-sm sm:text-base text-[#77828B] leading-relaxed">
+                  Providing thoughtful legal guidance, strategic representation and trusted counsel
+                  to individuals and businesses.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    to="/practice-areas"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#101D25] px-5 py-3 text-xs sm:text-sm font-semibold text-white whitespace-nowrap shrink-0"
+                  >
+                    <span>Explore Our Services</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#EDF5FA] px-5 py-3 text-xs sm:text-sm font-semibold text-[#101D25] whitespace-nowrap shrink-0"
+                  >
+                    <span>Contact Our Firm</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>

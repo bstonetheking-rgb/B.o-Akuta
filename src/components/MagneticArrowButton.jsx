@@ -7,7 +7,7 @@ export default function MagneticArrowButton({
   to,
   label,
   variant = 'light',
-  className = '',
+  className = 'inline-block',
 }) {
   const ref = useRef(null);
   const mx = useMotionValue(0);
@@ -38,7 +38,7 @@ export default function MagneticArrowButton({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       whileTap={{ scale: 0.97 }}
-      className={`inline-block ${className}`}
+      className={className}
     >
       <Link
         to={to}

@@ -4,7 +4,7 @@
   --font-display: "Manrope", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 
-  --color-sky-canvas: #A9D6F5;
+  --color-sky-canvas: #F4F6F8;
   --color-deep-navy: #101D25;
   --color-soft-blue: #EDF5FA;
   --color-muted-grey: #77828B;
@@ -15,14 +15,14 @@
   html {
     font-family: var(--font-sans);
     color: #17232B;
-    background-color: #A9D6F5;
+    background-color: #F4F6F8;
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
     margin: 0;
-    background-color: #A9D6F5;
+    background-color: #F4F6F8;
     color: #17232B;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -35,19 +35,26 @@
   }
 }
 
-/* Subtle floating panel shadow matching editorial sky aesthetic */
+/* Crisp floating panel styling on clean neutral architectural canvas */
 .floating-panel {
   background-color: #FFFFFF;
-  border-radius: 28px;
+  border-radius: 22px;
   border: 1px solid rgba(16, 29, 37, 0.06);
-  box-shadow: 0 20px 50px -15px rgba(16, 29, 37, 0.09);
+  box-shadow: 0 14px 40px -16px rgba(16, 29, 37, 0.07);
 }
 
 .floating-panel-navy {
   background-color: #101D25;
-  border-radius: 28px;
+  border-radius: 22px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 54px -16px rgba(16, 29, 37, 0.25);
+  box-shadow: 0 20px 46px -18px rgba(16, 29, 37, 0.22);
+}
+
+@media (min-width: 640px) {
+  .floating-panel,
+  .floating-panel-navy {
+    border-radius: 28px;
+  }
 }
 
 @media (min-width: 1024px) {
